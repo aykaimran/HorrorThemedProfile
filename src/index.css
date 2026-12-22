@@ -1,0 +1,341 @@
+@import "tailwindcss";
+
+@theme {
+  --font-fell: "IM Fell English", Georgia, serif;
+  --font-doc: "Special Elite", "Courier New", monospace;
+  --font-hand: "Reenie Beanie", "Segoe Print", cursive;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --color-void: #070605;
+  --color-bone: #e3d8c4;
+  --color-ash: #918679;
+  --color-blood: #7f1717;
+  --color-blood-bright: #b3261e;
+  --color-paper: #d8cbb1;
+  --color-ink: #2a1f17;
+}
+
+:root {
+  font-family: var(--font-sans);
+  color: var(--color-bone);
+  background: var(--color-void);
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--color-void); overflow-x: clip; }
+
+::selection { background: var(--color-blood); color: var(--color-bone); }
+
+:focus-visible {
+  outline: 2px solid var(--color-blood-bright);
+  outline-offset: 3px;
+}
+
+/* ───────── Title screen ───────── */
+
+.title-flicker {
+  text-shadow: 0 0 30px rgba(179, 38, 30, 0.25);
+  animation: title-flicker 7s infinite;
+}
+
+@keyframes title-flicker {
+  0%, 92%, 100% { opacity: 1; }
+  93% { opacity: 0.4; }
+  94% { opacity: 1; }
+  96% { opacity: 0.2; transform: translateX(1px); }
+  97% { opacity: 1; transform: none; }
+}
+
+.menu-item:hover .menu-caret,
+.menu-item:focus-visible .menu-caret {
+  opacity: 1;
+  transform: none;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-bone);
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(227, 216, 196, 0.2);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.toggle:hover { border-color: rgba(227, 216, 196, 0.6); }
+.toggle[aria-pressed="true"] { background: rgba(227, 216, 196, 0.12); }
+
+.subtitle {
+  animation: subtitle-in 0.35s ease both;
+  text-shadow: 0 1px 2px #000;
+}
+
+@keyframes subtitle-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ───────── Found documents ───────── */
+
+.paper {
+  position: relative;
+  isolation: isolate;
+  color: var(--color-ink);
+  box-shadow: 0 25px 50px -20px rgba(0, 0, 0, 0.9);
+}
+
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(circle at 85% 12%, rgba(110, 70, 30, 0.28), transparent 18%),
+    radial-gradient(circle at 15% 90%, rgba(90, 55, 25, 0.22), transparent 25%),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(60, 38, 18, 0.45) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .13 0 0 0 0 .06 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ragged top and bottom edges */
+.paper-torn::before {
+  clip-path: polygon(0% 1.5%, 6% 0%, 12% 1.2%, 19% 0.2%, 27% 1.6%, 35% 0.4%, 44% 1.4%, 52% 0%, 61% 1.3%, 70% 0.3%, 78% 1.5%, 87% 0.2%, 94% 1.2%, 100% 0.3%,
+    100% 98.8%, 93% 100%, 86% 98.6%, 77% 99.8%, 69% 98.4%, 60% 99.7%, 51% 98.5%, 42% 100%, 33% 98.7%, 24% 99.8%, 15% 98.5%, 7% 99.9%, 0% 98.6%);
+}
+
+.paperclip {
+  position: absolute;
+  top: -14px;
+  right: 2.2rem;
+  width: 18px;
+  height: 52px;
+  border: 3px solid #8d8a84;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 3px transparent, 1px 2px 2px rgba(0, 0, 0, 0.5);
+  rotate: 8deg;
+}
+
+.paperclip::after {
+  content: "";
+  position: absolute;
+  inset: 6px 3px 12px;
+  border: 2.5px solid #8d8a84;
+  border-radius: 8px;
+}
+
+.stamp {
+  display: inline-block;
+  font-family: var(--font-doc);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 1.1rem;
+  color: rgba(150, 24, 24, 0.85);
+  border: 3px double rgba(150, 24, 24, 0.85);
+  padding: 0.25rem 0.8rem;
+  rotate: -7deg;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.stamp-small {
+  font-size: 0.72rem;
+  padding: 0.15rem 0.5rem;
+  border-width: 2px;
+  background: var(--color-paper);
+}
+
+.stamp-ink {
+  color: rgba(42, 31, 23, 0.85);
+  border-color: rgba(42, 31, 23, 0.85);
+}
+
+.typewriter-paper::before {
+  background-image:
+    repeating-linear-gradient(to bottom, transparent 0, transparent 31px, rgba(42, 31, 23, 0.12) 31px, rgba(42, 31, 23, 0.12) 32px),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(60, 38, 18, 0.45) 100%);
+}
+
+.case-open {
+  animation: case-open 0.3s ease both;
+}
+
+@keyframes case-open {
+  from { opacity: 0; transform: translateY(16px) rotate(-1.5deg); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ───────── Evidence board ───────── */
+
+.cork {
+  background-color: #3b2a1c;
+  background-image:
+    radial-gradient(ellipse at 50% 40%, transparent 40%, rgba(0, 0, 0, 0.65) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .38 0 0 0 0 .22 0 0 0 1.2 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E");
+  box-shadow: inset 0 0 0 10px #1d130c, inset 0 0 0 12px #000, 0 30px 60px -20px #000;
+}
+
+.polaroid {
+  background: #e9e2d3;
+  padding: 0.6rem 0.6rem 0.4rem;
+  box-shadow: 0 12px 25px -8px rgba(0, 0, 0, 0.85);
+  transition: rotate 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.polaroid:hover,
+.polaroid:focus-visible {
+  rotate: 0deg !important;
+  transform: scale(1.05);
+  box-shadow: 0 25px 40px -10px #000;
+  z-index: 30;
+}
+
+.photo {
+  background:
+    radial-gradient(circle at 70% 20%, rgba(179, 38, 30, 0.25), transparent 40%),
+    radial-gradient(circle at 50% 55%, #2c241e, #0c0908 75%);
+}
+
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.pin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e05a4f, #8e1b1b 60%, #4a0909);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.7);
+}
+
+/* ───────── Inventory ───────── */
+
+.inventory-frame {
+  background: linear-gradient(180deg, rgba(30, 24, 20, 0.92), rgba(12, 10, 9, 0.95));
+  border: 1px solid rgba(227, 216, 196, 0.15);
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.8), 0 30px 60px -25px #000;
+}
+
+.slot {
+  color: rgba(227, 216, 196, 0.7);
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(227, 216, 196, 0.1);
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.slot:hover,
+.slot-on {
+  color: var(--color-bone);
+  border-color: rgba(179, 38, 30, 0.9);
+  background: radial-gradient(circle, rgba(179, 38, 30, 0.22), rgba(0, 0, 0, 0.5) 70%);
+}
+
+.slot-detail {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(227, 216, 196, 0.1);
+}
+
+.achievement {
+  background: linear-gradient(90deg, rgba(227, 216, 196, 0.06), rgba(227, 216, 196, 0.015));
+  border: 1px solid rgba(227, 216, 196, 0.1);
+}
+
+/* ───────── Atmosphere ───────── */
+
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.6s steps(6) infinite;
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-5%, 3%); }
+  40% { transform: translate(4%, -6%); }
+  60% { transform: translate(-3%, 5%); }
+  80% { transform: translate(6%, 2%); }
+  100% { transform: translate(-2%, -4%); }
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+.torch-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+  background: radial-gradient(circle 360px at var(--x, 50%) var(--y, 40%), transparent 0%, transparent 45%, rgba(0, 0, 0, 0.62) 100%);
+}
+
+.power-flicker body {
+  animation: power-flicker 0.65s steps(1) both;
+}
+
+@keyframes power-flicker {
+  0% { filter: brightness(1); }
+  15% { filter: brightness(0.25); }
+  30% { filter: brightness(1); }
+  45% { filter: brightness(0.1); }
+  70% { filter: brightness(0.8); }
+  100% { filter: brightness(1); }
+}
+
+/* the eyes in the dark at the very end */
+.watcher-eye {
+  width: 26px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at calc(50% + var(--dx, 0px)) calc(50% + var(--dy, 0px)), #ffe9c9 0 2px, #e2c08a 3px, #7a3b14 6px, transparent 10px);
+  box-shadow: 0 0 18px rgba(255, 190, 110, 0.25);
+  animation: watcher-blink 6s infinite;
+}
+
+.watcher-eye:nth-child(2) { animation-delay: 0.08s; }
+
+@keyframes watcher-blink {
+  0%, 46%, 50%, 100% { transform: scaleY(1); }
+  48% { transform: scaleY(0.05); }
+}
+
+/* ───────── Scroll reveal ───────── */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Lights on: calmer, nothing flickers */
+.lights-on .title-flicker,
+.lights-on .grain { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .title-flicker, .grain, .watcher-eye { animation: none; }
+}
