@@ -35,7 +35,6 @@ export default class Nursery {
     this.mount = mount;
     this.onPoke = onPoke;
     this.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.lightsOn = false;
     this.steps = 0; // how many times she has crept closer
     this.mouse = new THREE.Vector2(0.3, 0);
     this.pointerSeen = false;
@@ -514,16 +513,12 @@ export default class Nursery {
     return true;
   }
 
-  setLightsOn(on) {
-    this.lightsOn = on;
-  }
-
   loop() {
     this.raf = requestAnimationFrame(this.loop);
     if (!this.visible) return;
     const dt = Math.min(this.clock.getDelta(), 0.05);
     const t = this.clock.elapsedTime;
-    const calm = this.reduceMotion || this.lightsOn;
+    const calm = this.reduceMotion;
     // frame-rate independent easing: k(0.04) behaves the same at 30 or 144 fps
     const k = (f) => 1 - Math.pow(1 - f, dt * 60);
 
@@ -591,11 +586,11 @@ export default class Nursery {
       else flick = 0.9 + Math.random() * 0.1;
     }
     const dark = t < this.darkUntil;
-    this.bulb.intensity = dark ? 0 : (this.lightsOn ? 14 : 7) * flick;
+    this.bulb.intensity = dark ? 0 : 7 * flick;
     this.bulbMat.emissiveIntensity = dark ? 0.05 : 2.2 * flick;
-    this.torch.intensity = dark ? 0 : this.lightsOn ? 20 : 38;
-    this.ambient.intensity = this.lightsOn ? 1.6 : 0.4;
-    this.scene.fog.density = this.lightsOn ? 0.04 : 0.11;
+    this.torch.intensity = dark ? 0 : 38;
+    this.ambient.intensity = 0.4;
+    this.scene.fog.density = 0.11;
 
     // Dust drifts down slowly
     if (!this.reduceMotion) {

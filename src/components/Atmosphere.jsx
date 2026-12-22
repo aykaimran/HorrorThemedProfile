@@ -3,9 +3,9 @@ import React, { useEffect, useRef, useState } from 'react';
 /*
   Page-wide effects: film grain, vignette, a flashlight that follows the
   cursor once you leave the title screen, and a rare power flicker.
-  "Lights on" (or reduced motion, or touch screens) turns the heavy parts off.
+  Reduced motion and touch screens turn the heavy parts off.
 */
-export default function Atmosphere({ lightsOn }) {
+export default function Atmosphere() {
   const torchRef = useRef(null);
   const [pastTitle, setPastTitle] = useState(false);
   const [canTorch] = useState(
@@ -31,7 +31,7 @@ export default function Atmosphere({ lightsOn }) {
 
   // the power stutters now and then
   useEffect(() => {
-    if (lightsOn || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let t;
     const schedule = () => {
       t = setTimeout(() => {
@@ -42,18 +42,18 @@ export default function Atmosphere({ lightsOn }) {
     };
     schedule();
     return () => clearTimeout(t);
-  }, [lightsOn]);
+  }, []);
 
   return (
     <>
-      {canTorch && !lightsOn && (
+      {canTorch && (
         <div
           ref={torchRef}
           className={`torch-overlay ${pastTitle ? 'opacity-100' : 'opacity-0'}`}
           aria-hidden="true"
         />
       )}
-      <div className={`grain ${lightsOn ? 'opacity-[0.04]' : ''}`} aria-hidden="true" />
+      <div className="grain" aria-hidden="true" />
       <div className="vignette" aria-hidden="true" />
     </>
   );

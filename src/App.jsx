@@ -11,12 +11,7 @@ import Atmosphere from './components/Atmosphere';
 import { startAmbience, stopAmbience } from './audio';
 
 export default function App() {
-  const [lightsOn, setLightsOn] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('lights-on', lightsOn);
-  }, [lightsOn]);
 
   const toggleSound = () => {
     if (soundOn) stopAmbience();
@@ -44,12 +39,7 @@ export default function App() {
 
   return (
     <div className="relative bg-void text-bone min-h-screen">
-      <TitleScreen
-        lightsOn={lightsOn}
-        onToggleLights={() => setLightsOn((v) => !v)}
-        soundOn={soundOn}
-        onToggleSound={toggleSound}
-      />
+      <TitleScreen soundOn={soundOn} onToggleSound={toggleSound} />
       <main className="relative px-5 md:px-10 max-w-6xl mx-auto">
         <Survivor />
         <NightLogs />
@@ -59,7 +49,7 @@ export default function App() {
         <SaveRoom />
       </main>
       <Credits />
-      <Atmosphere lightsOn={lightsOn} />
+      <Atmosphere />
     </div>
   );
 }
